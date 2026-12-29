@@ -24,8 +24,8 @@ try {
     $mail->isSMTP();
     $mail->Host = 'smtp.gmail.com'; // Use your SMTP server when hosted
     $mail->SMTPAuth = TRUE;
-    $mail->Username = 'zbagabo@gmail.com'; // Replace with your email
-    $mail->Password = 'emjj lppb qtik ylcb'; // Use App Password
+    $mail->Username = getenv('GREECO_SMTP_USER'); // set on the server, never in the code
+    $mail->Password = getenv('GREECO_SMTP_PASSWORD'); // Gmail app password, set on the server
     $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
     $mail->Port = 587;
     $mail->SMTPOptions = array(
@@ -39,7 +39,7 @@ try {
 
     // Email details
     $mail->setFrom($email, $first_name);
-    $mail->addAddress('zbagabo@gmail.com'); // Replace with your email
+    $mail->addAddress(getenv('GREECO_CONTACT_TO') ?: getenv('GREECO_SMTP_USER')); // inbox that receives the form
     $mail->Subject = $subject;
 
     // Construct the email body
